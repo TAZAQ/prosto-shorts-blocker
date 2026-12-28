@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Prosto Shorts Blocker",
+  "version": "1.0.0",
+  "description": "Hide YouTube Shorts and redirect Shorts links to Subscriptions. Turn blocking on or off with one switch.",
+  "homepage_url": "https://tazaq.github.io/prosto-shorts-blocker/",
+  "minimum_chrome_version": "105",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "Prosto Shorts Blocker",
+    "default_popup": "popup.html"
+  },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://youtube.com/*", "https://m.youtube.com/*"],
+      "run_at": "document_start",
+      "css": ["hide.css"],
+      "js": ["content.js"]
+    }
+  ]
+}

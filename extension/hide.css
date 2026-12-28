@@ -1,0 +1,60 @@
+/* Let the browser match new and recycled cards as YouTube scrolls. */
+html[data-prosto-block-shorts] :is(
+  ytd-reel-shelf-renderer,
+  ytm-reel-shelf-renderer,
+  [data-prosto-shorts-label],
+  grid-shelf-view-model:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2),
+  ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2),
+  ytd-horizontal-card-list-renderer:has(ytd-reel-item-renderer),
+  :is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer):has(a[title="Shorts" i], [aria-label="Shorts" i]),
+  :is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer)[aria-label="Shorts" i],
+  ytd-rich-shelf-renderer[is-shorts],
+  ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts], ytd-reel-shelf-renderer),
+  ytd-reel-item-renderer,
+  ytm-reel-item-renderer,
+  ytm-shorts-lockup-view-model,
+  ytm-shorts-lockup-view-model-v2,
+  ytd-shorts-lockup-view-model,
+  yt-shorts-lockup-view-model,
+  .shortsLockupViewModelHost,
+  yt-tab-shape[tab-title="Shorts" i],
+  tp-yt-paper-tab[aria-label="Shorts" i],
+  ytm-pivot-bar-item-renderer[tab-identifier="FEshorts" i],
+  [aria-label="Shorts" i]:is(yt-chip-cloud-chip-renderer, yt-chip-shape, [role="tab"])
+) {
+  display: none !important;
+}
+
+/* Target the card or navigation entry, never comments, descriptions or entire feeds. */
+html[data-prosto-block-shorts] :is(
+  ytd-rich-item-renderer,
+  ytd-video-renderer,
+  ytd-grid-video-renderer,
+  ytd-compact-video-renderer,
+  ytd-playlist-video-renderer,
+  ytd-playlist-panel-video-renderer,
+  ytd-video-card-renderer,
+  yt-lockup-view-model,
+  .yt-lockup-view-model,
+  ytd-guide-entry-renderer,
+  ytd-mini-guide-entry-renderer,
+  yt-tab-shape,
+  tp-yt-paper-tab,
+  yt-chip-cloud-chip-renderer,
+  ytm-pivot-bar-item-renderer,
+  ytm-video-with-context-renderer,
+  ytm-rich-item-renderer,
+  ytm-compact-video-renderer,
+  ytm-playlist-video-renderer,
+  ytm-tab-renderer
+):has(
+  a[href="/shorts"], a[href^="/shorts/"], a[href^="/shorts?"],
+  a[href^="https://www.youtube.com/shorts/"], a[href^="https://m.youtube.com/shorts/"],
+  a[href^="https://youtube.com/shorts/"],
+  [overlay-style="SHORTS"], ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2, yt-shorts-lockup-view-model
+),
+html[data-prosto-block-shorts] :is(yt-tab-shape, tp-yt-paper-tab, ytm-tab-renderer, [role="tablist"]) a[href$="/shorts"],
+html[data-prosto-block-shorts] :is(yt-tab-shape, tp-yt-paper-tab, ytm-tab-renderer):has(a[href$="/shorts"]),
+html[data-prosto-block-shorts] :is(ytd-guide-renderer, ytd-mini-guide-renderer, ytm-pivot-bar-renderer) a[href="/shorts"] {
+  display: none !important;
+}
