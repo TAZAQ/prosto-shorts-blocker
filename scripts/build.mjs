@@ -7,7 +7,7 @@ const source = fileURLToPath(new URL('../extension/', import.meta.url));
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const manifest = JSON.parse(readFileSync(join(source, 'manifest.json'), 'utf8'));
 const files = [
-  'manifest.json',
+  'manifest.json', manifest.background.service_worker,
   ...Object.values(manifest.icons),
   ...manifest.content_scripts.flatMap(({ js, css }) => [...js, ...css]),
   manifest.action.default_popup, 'popup.css', 'popup.js',

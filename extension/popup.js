@@ -17,7 +17,8 @@ toggle.addEventListener('change', async () => {
   const enabled = toggle.checked;
   toggle.disabled = true;
   try {
-    await chrome.storage.local.set({ enabled });
+    const saved = await chrome.runtime.sendMessage({ enabled });
+    if (!saved) throw new Error('Could not update blocking');
     show(enabled);
   } catch {
     show(!enabled);
